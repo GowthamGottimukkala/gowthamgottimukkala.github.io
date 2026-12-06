@@ -4,6 +4,7 @@ import { caseStudies, experience, links, projects } from './portfolio';
 import './assets/portfolio.css';
 
 const skills = ['Distributed systems', 'Applied AI', 'Full-stack engineering'];
+const themeIcons = { system: '🌓', light: '☀️', dark: '🌙' };
 
 function Arrow({ diagonal = false }) {
   return (
@@ -38,16 +39,20 @@ function ThemePicker() {
   }
 
   return (
-    <select
-      className="theme-picker"
-      aria-label="Color theme"
-      value={theme}
-      onChange={changeTheme}
-    >
-      <option value="system">System theme</option>
-      <option value="light">Light theme</option>
-      <option value="dark">Dark theme</option>
-    </select>
+    <div className="theme-control">
+      <span aria-hidden="true">{themeIcons[theme]}</span>
+      <select
+        className="theme-picker"
+        aria-label="Color theme"
+        title="Color theme"
+        value={theme}
+        onChange={changeTheme}
+      >
+        <option value="system">🌓 System theme</option>
+        <option value="light">☀️ Light theme</option>
+        <option value="dark">🌙 Dark theme</option>
+      </select>
+    </div>
   );
 }
 
@@ -61,7 +66,6 @@ function Header() {
       >
         GG<span aria-hidden="true">.</span>
       </a>
-      <ThemePicker />
       <nav aria-label="Main navigation">
         <a href="#work">Work</a>
         <a href="#projects">Projects</a>
@@ -70,34 +74,8 @@ function Header() {
           Contact
         </a>
       </nav>
+      <ThemePicker />
     </header>
-  );
-}
-
-function WorkIndex() {
-  return (
-    <div className="work-index">
-      <img
-        className="hero-portrait"
-        src="/Image.jpg"
-        alt="Gowtham Gottimukkala"
-        width="850"
-        height="835"
-      />
-      <nav className="work-index-links" aria-labelledby="work-index-title">
-        <h2 id="work-index-title">Explore my AWS work</h2>
-        <ul>
-          {caseStudies.slice(0, 3).map(({ id, title }) => (
-            <li key={id}>
-              <a href={`#${id}`}>
-                <span>{title}</span>
-                <Arrow />
-              </a>
-            </li>
-          ))}
-        </ul>
-      </nav>
-    </div>
   );
 }
 
@@ -121,7 +99,13 @@ function Hero() {
             </a>
           </div>
         </div>
-        <WorkIndex />
+        <img
+          className="hero-portrait"
+          src="/Image.jpg"
+          alt="Gowtham Gottimukkala"
+          width="850"
+          height="835"
+        />
       </section>
       <div className="focus-strip">
         <div className="frame">
@@ -169,7 +153,7 @@ function SelectedWork() {
   return (
     <section className="section frame" id="work" aria-labelledby="work-title">
       <div className="section-header">
-        <h2 id="work-title">Work in production</h2>
+        <h2 id="work-title">Selected work</h2>
         <p>
           Engineering work across cloud services, order fulfillment, and factory
           operations.
