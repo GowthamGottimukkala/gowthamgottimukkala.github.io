@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      try {
+        const theme = localStorage.getItem('portfolio-theme');
+        if (theme === 'light' || theme === 'dark') {
+          document.documentElement.dataset.theme = theme;
+        }
+      } catch {
+        // The browser's color scheme applies when storage is unavailable.
+      }
+    </script>
+    <meta
+      name="description"
+      content="Selected engineering work and personal projects by Gowtham Gottimukkala, covering cloud systems, applied AI, and automation."
+    />
+    <meta
+      property="og:title"
+      content="Gowtham Gottimukkala | Software Engineer"
+    />
+    <meta
+      property="og:description"
+      content="Selected engineering work in production systems, AI agents, and automation."
+    />
+    <meta property="og:url" content="https://gowthamgottimukkala.github.io/" />
+    <meta property="og:type" content="website" />
+    <link rel="canonical" href="https://gowthamgottimukkala.github.io/" />
+    <link rel="icon" type="image/png" href="/portfolio-icon-192.png" />
+    <link rel="apple-touch-icon" href="/portfolio-icon-192.png" />
+    <link rel="preload" as="image" href="/Image.jpg" fetchpriority="high" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DM+Sans:wght@400..700&display=swap"
+      rel="stylesheet"
+    />
+    <title>Gowtham Gottimukkala | Software Engineer</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
