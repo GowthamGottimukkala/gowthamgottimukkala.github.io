@@ -89,9 +89,10 @@ function Hero() {
           </h1>
           <p className="hero-role">Software engineer</p>
           <p className="hero-description">
-            I build software that helps people act on complex data, from AI
-            agents and cloud workflows to real-time systems on the factory
-            floor.
+            I’ve helped build AI agents that move deals forward for AWS
+            partners, automated recovery from order-processing failures at
+            Lowe’s, and helped textile factories replace paper production logs
+            with live data from connected devices.
           </p>
           <div className="hero-links">
             <a className="button" href="#work">
